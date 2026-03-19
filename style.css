@@ -1,0 +1,770 @@
+@font-face {
+    font-family: 'Bebas';
+    src: url('assets/fonts/arial_narrow_7.ttf') format('truetype');
+}
+
+body {
+    margin: 0;
+    font-family: "Bebas";
+    background: var(--bg);
+    color: var(--text);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    user-select: none;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+:root {
+    --bg: #0f0f0f;
+    --card: #1c1c1c;
+    --border: #353535;
+    --text: #ffffff;
+    --button: #ffffff;
+    --likes: #ffffff;
+    
+}
+
+.light {
+    --bg: #ffffff;
+    --card: #ffffff;
+    --border: #adadad;
+    --text: #000;
+    --button: #ff5100;
+    --likes: #ff0000;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    background: var(--card);
+    box-shadow: 0 6px 10px 0 rgba(0,0,0,.05);
+}
+
+.theme-btn {
+    background-color: var(--text);
+    border: none;
+    color: var(--bg);
+    border-radius: 100px;
+    font-size: 16px;
+    width: 40px;
+    height: 40px;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    text-align: center;
+    background-image: url("assets/DarkHeroNone.png");
+}
+
+/* light mode */
+.light .hero {
+    background-image: url("assets/LightHeroNone.png");
+}
+
+.hero h1 {
+    font-size: 80px;
+    letter-spacing: 10px;
+}
+
+.about {
+    display: flex;
+    gap: 40px;
+    padding: 60px;
+    align-items: center;
+    background-color: var(--bg);
+
+    background-position: start;
+    background-size: cover;
+    background-repeat: no-repeat;
+    text-align: center;
+    background-image: url("assets/DarkAbout.png");
+}
+
+.light .about {
+    background-image: url("assets/LightAbout.png");
+}
+
+.about img {
+    width: 600px;
+    height: 630px;
+}
+
+.AboutCard {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--card);
+    border-radius: 20px;
+    box-shadow: 0 0 5px 5px rgba(0,0,0,.1);
+    padding: 40px;
+    width: 100%;
+}
+
+.LeftAbout {
+    text-align: start;
+}
+
+.LeftAbout h1 {
+    margin-top: 0;
+}
+
+.LeftAbout p{
+    font-size: 24px;
+}
+
+.creations {
+    padding: 60px;
+    text-align: center;
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    text-align: center;
+    background-image: url("assets/DarkAbout.png");
+}
+
+.light .creations{
+    background-image: url("assets/LightBack.png");
+}
+
+.more-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: var(--text);
+    color: var(--bg);
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.search-hero{
+    text-align: center;
+}
+
+.search-hero input {
+    width: 100%;
+    max-width: 1550px;
+    padding: 16px;
+    margin-top: 15px;
+    margin-right: 20px;
+    margin-left: 20px;
+    border-radius: 40px;
+}
+
+.search-hero input:focus {
+    border: none;
+}
+
+/* 🏷️ Filters */
+.filters {
+    padding: 20px;
+    text-align: center;
+}
+
+.filter-group {
+    margin: 10px 0;
+}
+
+.filter-group button {
+    margin: 5px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    background-color: var(--button);
+    color: var(--bg);
+}
+
+
+.card {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 15px;
+    break-inside: avoid;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.card img {
+    width: 100%;
+    display: block;
+}
+
+.filter-group button.active {
+    background: #fff;
+    color: #000;
+    box-shadow: 0 0 10px rgba(255,255,255,0.6);
+    border: 2px solid var(--button);
+}
+
+.card.hide {
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+}
+
+.card.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ⚡ SPLASH SCREEN */
+#splash {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+#splash h1 {
+    color: white;
+    font-size: 3rem;
+    letter-spacing: 5px;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+#splash.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* 🔘 BUTTON HOVER */
+button, .more-btn {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+button:hover, .more-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255,255,255,0.4);
+}
+
+/* 🔝 NAV LINKS */
+nav a {
+    position: relative;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--button);
+    transform: translateY(-2px);
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--button);
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* 🖼 CARD HOVER */
+.card {
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.card img {
+    transition: 0.4s;
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+.card-overlay {
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.card:hover .card-overlay {
+    opacity: 1;
+}
+
+/* ❤️ LIKE ANIMATION */
+.likes i {
+    transition: 0.3s;
+}
+
+.card:hover .likes i {
+    color: white;
+    transform: scale(1.2);
+}
+
+/* 🌐 SOCIAL ICONS */
+.socials {
+    text-align: start;
+    margin-top: 40px;
+}
+
+.socials a {
+    font-size: 40px;
+    transition: 0.3s;
+    color: var(--text);
+    text-align: start;
+}
+
+.socials a:hover {
+    transform: translateY(-5px) scale(1.2);
+    color: #ff5100;
+}
+
+.logo img {
+    height: 20px;
+}
+
+#splash img {
+    width: 200px;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 250px);
+    gap: 70px;
+    padding: 20px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    justify-content: center;
+    margin-right: 5px;
+    margin-left: 5px;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+    scale: 1.2;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+.card img {
+    width: 100%;
+}
+
+.card-content {
+    padding: 10px;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    cursor: pointer;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logoHero {
+    height: 140px;
+}
+
+nav a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: var(--text);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tag {
+    background: #333;
+    padding: 3px 8px;
+    margin: 2px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+#modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+#modal img {
+    max-width: 90%;
+    max-height: 90%;
+}
+
+.card img {
+    width: 100%;
+    display: block;
+}
+
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    opacity: 0;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px;
+}
+
+.card:hover .card-overlay {
+    opacity: 1;
+}
+
+.likes {
+    color: white;
+    font-size: 20px;
+    text-align: center;
+}
+
+.tags span {
+    background: var(--text);
+    padding: 3px 6px;
+    margin: 2px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--bg);
+}
+
+.view-container {
+    display: flex;
+    gap: 30px;
+    padding: 30px;
+}
+
+.view-image {
+    width: 100px;
+    border-radius: 12px;
+}
+
+/* 🔝 Layout */
+.view-top {
+    display: flex;
+    gap: 30px;
+    padding: 40px;
+    height: 100vh; /* full screen */
+    box-sizing: border-box;
+}
+
+/* 🖼 LEFT IMAGE */
+.view-image-box {
+    width: 65%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.view-image-box img {
+    width: 500px;
+    border-radius: 12px;
+}
+
+/* 📄 RIGHT PANEL */
+.view-info {
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: solid 1px var(--border);
+    padding: 20px;
+}
+
+/* 🧠 top info stays fixed */
+.view-info-top {
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.more-section {
+    padding: 40px;
+}
+
+.more-section h2 {
+    margin-bottom: 20px;
+}
+
+/* 💬 scrollable comments */
+.comments-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.desc {
+    opacity: 0.8;
+    margin: 15px 0;
+}
+
+/* ❤️ Like */
+.like-box {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.like-btn {
+    font-size: 22px;
+    cursor: pointer;
+    color: #888;
+    transition: 0.2s;
+}
+
+.like-btn:hover {
+    color: var(--likes);
+}
+
+.like-btn.liked {
+    color: var(--likes);
+}
+
+/* 💬 Comments Section */
+.comments-section {
+    padding: 40px;
+    border-top: 1px solid #222;
+}
+
+.comment {
+    margin-bottom: 15px;
+}
+
+.comment p {
+    margin: 5px 0;
+}
+
+/* ✍️ Form */
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    
+}
+
+.comment-input {
+    border-top: solid 1px var(--border);
+}
+
+.comment-form input {
+    flex: 1;
+    border: solid 1px var(--border);
+    padding: 16px;
+    background: var(--card);
+    border-radius: 40px;
+    color: var(--text);
+}
+
+.comment-form button {
+    padding: 16px 15px;
+    border-radius: 40px;
+    border: none;
+    background-color: var(--button);
+}
+
+/* 💬 SCROLL AREA ONLY */
+.comments-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+@media (max-width: 1024px) {
+
+    .about {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about img {
+        width: 300px;
+        height: auto;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(auto-fill, 200px);
+        gap: 40px;
+    }
+
+    .view-top {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .view-image-box,
+    .view-info {
+        width: 100%;
+    }
+
+    .view-image-box img {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* 🔝 NAV */
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 5px;
+        display: inline-block;
+    }
+
+    /* 🏠 HERO */
+    .hero h1 {
+        font-size: 40px;
+        letter-spacing: 5px;
+    }
+
+    /* 👤 ABOUT */
+    .about {
+        padding: 30px;
+    }
+
+    .about img {
+        width: 200px;
+    }
+
+    .AboutCard {
+        padding: 20px;
+    }
+
+    .LeftAbout p {
+        font-size: 18px;
+    }
+
+    /* 🎨 GALLERY */
+    .gallery {
+        grid-template-columns: repeat(auto-fill, 140px);
+        gap: 20px;
+    }
+
+    .card {
+        scale: 1; /* remove zoom */
+    }
+
+    /* 🔍 SEARCH */
+    .search-hero input {
+        width: 80%;
+    }
+
+    /* 💬 VIEW PAGE */
+    .view-top {
+        padding: 20px;
+    }
+
+    .view-info {
+        padding: 10px;
+    }
+
+    .view-info-top {
+        padding: 10px;
+    }
+
+    .comment-form input {
+        padding: 12px;
+    }
+
+    .comment-form button {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero {
+        height: 70vh;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .logoHero {
+        height: 80px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about {
+        gap: 20px;
+    }
+
+    .AboutCard {
+        padding: 15px;
+    }
+
+    .search-hero input {
+        width: 80%;
+        padding: 12px;
+    }
+
+    .view-image-box {
+        align-self: center;
+    }
+
+    .view-info {
+        width: 96%;
+    }
+}
